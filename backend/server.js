@@ -28,11 +28,13 @@ const connectWithCache = async () => {
   return cachedConnection;
 };
 
-// CORS configuration - allow frontend origin from env
-  const clientUrl = process.env.CLIENT_URL || process.env.FRONTEND_URL || 'http://localhost:5173';
+// CORS configuration - allow frontend and backend origins from env
+  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+  const backendUrl = 'https://cafe-together.vercel.app';
   
   const allowedOrigins = [
-    clientUrl,
+    clientUrl,           // https://cafe-together-aaqw.vercel.app
+    backendUrl,          // https://cafe-together.vercel.app
     'http://localhost:5173',
     'http://localhost:3000',
   ].filter(Boolean); // Remove any undefined values
@@ -42,10 +44,6 @@ const connectWithCache = async () => {
       // Allow requests with no origin (mobile apps, Postman, etc.)
       if (!origin) return callback(null, true);
       if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      // In production, also check if it's a Vercel preview URL
-      if (process.env.NODE_ENV === 'production' && origin.includes('.vercel.app')) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));

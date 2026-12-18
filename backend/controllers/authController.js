@@ -36,7 +36,7 @@ const registerUser = async (req, res, next) => {
       name,
       email,
       phone,
-      password: hashedPassword,
+      passwordHash: hashedPassword,
     });
 
     const token = generateToken(user._id);
