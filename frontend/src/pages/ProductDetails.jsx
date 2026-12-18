@@ -85,9 +85,12 @@ const ProductDetails = () => {
             </p>
 
             <div className="quantity-selector">
-              <button className="qty-btn" onClick={decrement}>−</button>
-              <input type="number" value={quantity} min="1" max="10" readOnly />
-              <button className="qty-btn" onClick={increment}>+</button>
+              <label htmlFor="quantity" className="visually-hidden">
+                Quantity
+              </label>
+              <button className="qty-btn" onClick={decrement} aria-label="Decrease quantity">−</button>
+              <input id="quantity" type="number" value={quantity} min="1" max="10" readOnly />
+              <button className="qty-btn" onClick={increment} aria-label="Increase quantity">+</button>
             </div>
 
             <div className="product-actions">

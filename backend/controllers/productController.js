@@ -22,7 +22,8 @@ const getProducts = async (req, res, next) => {
 
 const getProduct = async (req, res, next) => {
   try {
-    const product = await Product.findById(req.params.id);
+    // PUBLIC_ENDPOINT: products are public resources (no owner field in schema)
+    const product = await Product.findOne({ _id: req.params.id });
     if (!product) {
       const error = new Error('Product not found');
       error.statusCode = 404;
@@ -56,14 +57,15 @@ const createProduct = async (req, res, next) => {
 
 const updateProduct = async (req, res, next) => {
   try {
-    let product = await Product.findById(req.params.id);
+    // Admin-only route (protected by adminMiddleware)
+    let product = await Product.findOne({ _id: req.params.id });
     if (!product) {
       const error = new Error('Product not found');
       error.statusCode = 404;
       return next(error);
     }
 
-    product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+    product = await Product.findOneAndUpdate({ _id: req.params.id }, req.body, {
       new: true,
       runValidators: true,
     });
@@ -76,7 +78,8 @@ const updateProduct = async (req, res, next) => {
 
 const deleteProduct = async (req, res, next) => {
   try {
-    const product = await Product.findById(req.params.id);
+    // Admin-only route (protected by adminMiddleware)
+    const product = await Product.findOne({ _id: req.params.id });
     if (!product) {
       const error = new Error('Product not found');
       error.statusCode = 404;

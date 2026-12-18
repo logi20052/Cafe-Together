@@ -348,9 +348,11 @@ const products = [
   },
 ];
 
+const connectDB = require('./db');
+
 const seedDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await connectDB();
     console.log('MongoDB connected');
 
     await Product.deleteMany({});

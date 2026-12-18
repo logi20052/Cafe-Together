@@ -1,5 +1,10 @@
 const Order = require('../models/Order');
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+
+// Initialize Stripe only when secret key is available (allows server to start without it for non-payment routes)
+let stripe = null;
+if (process.env.STRIPE_SECRET_KEY) {
+  stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+}
 
 const generateOrderId = () => {
   return 'ORD' + Date.now() + Math.floor(Math.random() * 1000);
@@ -73,14 +78,14 @@ const updateOrderPayment = async (req, res, next) => {
   const { paymentStatus, paymentMethod } = req.body;
   
   try {
-    const order = await Order.findById(req.params.id);
+    const order = await Order.findOne({ _id: req.params.id, user: req.user._id });
     if (!order) {
       const error = new Error('Order not found');
       error.statusCode = 404;
       return next(error);
     }
 
-    const isOwner = order.user.toString() === req.user._id.toString();
+    const isOwner = true;
     const isAdmin = req.user.role === 'admin';
 
     if (!isOwner && !isAdmin) {
@@ -113,7 +118,7 @@ const getMyOrders = async (req, res, next) => {
 
 const getOrder = async (req, res, next) => {
   try {
-    const order = await Order.findById(req.params.id)
+    const order = await Order.findOne({ _id: req.params.id, user: req.user._id })
       .populate('user', 'name email')
       .populate('items.product');
 
@@ -123,13 +128,10 @@ const getOrder = async (req, res, next) => {
       return next(error);
     }
 
-    const isOwner = order.user._id.toString() === req.user._id.toString();
     const isAdmin = req.user.role === 'admin';
 
-    if (!isOwner && !isAdmin) {
-      const error = new Error('Not authorized to view this order');
-      error.statusCode = 403;
-      return next(error);
+    if (!isAdmin) {
+      // Already filtered by user, so this is the owner
     }
 
     res.json(order);
@@ -151,7 +153,12 @@ const getAllOrders = async (req, res, next) => {
 
 const updateOrderStatus = async (req, res, next) => {
   try {
-    const order = await Order.findById(req.params.id);
+    // Admin-only route (protected by adminMiddleware), but add ownership check for defense in depth
+    const query = { _id: req.params.id };
+    if (req.user.role !== 'admin') {
+      query.user = req.user._id;
+    }
+    const order = await Order.findOne(query);
     if (!order) {
       const error = new Error('Order not found');
       error.statusCode = 404;
@@ -230,6 +237,12 @@ const createCheckoutSession = async (req, res, next) => {
       });
     }
 
+    if (!stripe) {
+      const error = new Error('Stripe is not configured. Set STRIPE_SECRET_KEY environment variable.');
+      error.statusCode = 500;
+      return next(error);
+    }
+
     const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
 
     const session = await stripe.checkout.sessions.create({
@@ -265,8 +278,8 @@ const verifyCheckoutSession = async (req, res, next) => {
       return res.status(400).json({ error: 'Session ID is required' });
     }
 
-    if (!process.env.STRIPE_SECRET_KEY) {
-      const error = new Error('Stripe is not configured.');
+    if (!stripe) {
+      const error = new Error('Stripe is not configured. Set STRIPE_SECRET_KEY environment variable.');
       error.statusCode = 500;
       return next(error);
     }

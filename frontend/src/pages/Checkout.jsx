@@ -116,8 +116,9 @@ const Checkout = () => {
               
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Full Name <span className="required">*</span></label>
+                  <label className="form-label" htmlFor="checkout-fullName">Full Name <span className="required">*</span></label>
                   <input
+                    id="checkout-fullName"
                     type="text"
                     name="fullName"
                     className={`form-control ${errors.fullName ? 'error' : ''}`}
@@ -128,8 +129,9 @@ const Checkout = () => {
                   {errors.fullName && <span className="error-text">{errors.fullName}</span>}
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Phone Number <span className="required">*</span></label>
+                  <label className="form-label" htmlFor="checkout-phone">Phone Number <span className="required">*</span></label>
                   <input
+                    id="checkout-phone"
                     type="tel"
                     name="phone"
                     className={`form-control ${errors.phone ? 'error' : ''}`}
@@ -143,8 +145,9 @@ const Checkout = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Email Address <span className="required">*</span></label>
+                <label className="form-label" htmlFor="checkout-email">Email Address <span className="required">*</span></label>
                 <input
+                  id="checkout-email"
                   type="email"
                   name="email"
                   className={`form-control ${errors.email ? 'error' : ''}`}
@@ -156,8 +159,9 @@ const Checkout = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">House/Flat Number <span className="required">*</span></label>
+                <label className="form-label" htmlFor="checkout-houseFlat">House/Flat Number <span className="required">*</span></label>
                 <input
+                  id="checkout-houseFlat"
                   type="text"
                   name="houseFlat"
                   className={`form-control ${errors.houseFlat ? 'error' : ''}`}
@@ -170,8 +174,9 @@ const Checkout = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Street Address <span className="required">*</span></label>
+                <label className="form-label" htmlFor="checkout-street">Street Address <span className="required">*</span></label>
                 <textarea
+                  id="checkout-street"
                   name="street"
                   className={`form-control ${errors.street ? 'error' : ''}`}
                   rows="3"
@@ -184,11 +189,12 @@ const Checkout = () => {
               </div>
               
               <div className="form-group">
-                  <label className="form-label">
+                  <label className="form-label" htmlFor="checkout-city">
                     City <span className="required">*</span>
                   </label>
 
                   <select
+                    id="checkout-city"
                     name="city"
                     className={`form-control ${errors.city ? 'error' : ''}`}
                     value={address.city}
@@ -208,11 +214,12 @@ const Checkout = () => {
                 </div>
               
                <div className="form-group">
-                <label className="form-label">
+                <label className="form-label" htmlFor="checkout-state">
                   State <span className="required">*</span>
                 </label>
 
                 <input
+                  id="checkout-state"
                   type="text"
                   name="state"
                   className="form-control"
@@ -222,8 +229,9 @@ const Checkout = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">PIN Code <span className="required">*</span></label>
+                <label className="form-label" htmlFor="checkout-pincode">PIN Code <span className="required">*</span></label>
                 <input
+                  id="checkout-pincode"
                   type="text"
                   name="pincode"
                   className={`form-control ${errors.pincode ? 'error' : ''}`}
@@ -237,8 +245,9 @@ const Checkout = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Delivery Instructions (Optional)</label>
+                <label className="form-label" htmlFor="checkout-deliveryInstructions">Delivery Instructions (Optional)</label>
                 <textarea
+                  id="checkout-deliveryInstructions"
                   name="deliveryInstructions"
                   className="form-control"
                   rows="2"

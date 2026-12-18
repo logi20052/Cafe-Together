@@ -1,5 +1,15 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import {
+  fetchProducts,
+  fetchOrderById,
+  fetchMyOrders,
+  placeOrder,
+  createCheckoutSession,
+  verifyCheckoutSession,
+  updateOrderPayment,
+  submitContact,
+} from '../api/api';
+import api from '../api/api';
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState('products');
@@ -26,11 +36,11 @@ const AdminDashboard = () => {
     setLoading(true);
     try {
       const [productsRes, ordersRes, usersRes] = await Promise.all([
-        axios.get('/api/products'),
-        axios.get('/api/orders/all'),
-        axios.get('/api/users'),
+        fetchProducts(),
+        api.get('/orders/all'),
+        api.get('/users'),
       ]);
-      setProducts(productsRes.data);
+      setProducts(productsRes);
       setOrders(ordersRes.data);
       setUsers(usersRes.data);
     } catch (err) {
@@ -53,9 +63,9 @@ const AdminDashboard = () => {
     setLoading(true);
     try {
       if (editingProduct) {
-        await axios.put(`/api/products/${editingProduct._id}`, formData);
+        await api.put(`/products/${editingProduct._id}`, formData);
       } else {
-        await axios.post('/api/products', formData);
+        await api.post('/products', formData);
       }
       setEditingProduct(null);
       setFormData({
@@ -91,7 +101,7 @@ const AdminDashboard = () => {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        await axios.delete(`/api/products/${id}`);
+        await api.delete(`/products/${id}`);
         fetchData();
       } catch (err) {
         console.error(err);
@@ -101,7 +111,7 @@ const AdminDashboard = () => {
 
   const handleStatusChange = async (orderId, status) => {
     try {
-      await axios.put(`/api/orders/${orderId}/status`, { status });
+      await api.put(`/orders/${orderId}/status`, { status });
       fetchData();
     } catch (err) {
       console.error(err);
@@ -175,12 +185,12 @@ const AdminDashboard = () => {
               <form onSubmit={handleSubmit} className="product-form">
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Name</label>
-                    <input type="text" name="name" className="form-control" value={formData.name} onChange={handleInputChange} required />
+                    <label className="form-label" htmlFor="admin-product-name">Name</label>
+                    <input id="admin-product-name" type="text" name="name" className="form-control" value={formData.name} onChange={handleInputChange} required />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Category</label>
-                    <select name="category" className="form-control" value={formData.category} onChange={handleInputChange} required>
+                    <label className="form-label" htmlFor="admin-product-category">Category</label>
+                    <select id="admin-product-category" name="category" className="form-control" value={formData.category} onChange={handleInputChange} required>
                       <option value="">Select Category</option>
                       <option value="Coffee">Coffee</option>
                       <option value="Snacks">Snacks</option>
@@ -189,26 +199,26 @@ const AdminDashboard = () => {
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Description</label>
-                  <textarea name="description" className="form-control" rows="3" value={formData.description} onChange={handleInputChange} required />
+                  <label className="form-label" htmlFor="admin-product-description">Description</label>
+                  <textarea id="admin-product-description" name="description" className="form-control" rows="3" value={formData.description} onChange={handleInputChange} required />
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Price</label>
-                    <input type="number" name="price" className="form-control" value={formData.price} onChange={handleInputChange} required />
+                    <label className="form-label" htmlFor="admin-product-price">Price</label>
+                    <input id="admin-product-price" type="number" name="price" className="form-control" value={formData.price} onChange={handleInputChange} required />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Rating</label>
-                    <input type="number" name="rating" className="form-control" value={formData.rating} onChange={handleInputChange} step="0.1" min="0" max="5" required />
+                    <label className="form-label" htmlFor="admin-product-rating">Rating</label>
+                    <input id="admin-product-rating" type="number" name="rating" className="form-control" value={formData.rating} onChange={handleInputChange} step="0.1" min="0" max="5" required />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Image URL</label>
-                  <input type="url" name="image" className="form-control" value={formData.image} onChange={handleInputChange} required />
+                  <label className="form-label" htmlFor="admin-product-image">Image URL</label>
+                  <input id="admin-product-image" type="url" name="image" className="form-control" value={formData.image} onChange={handleInputChange} required />
                 </div>
                 <div className="form-group">
                   <label className="form-check">
-                    <input type="checkbox" name="available" checked={formData.available} onChange={handleInputChange} />
+                    <input id="admin-product-available" type="checkbox" name="available" checked={formData.available} onChange={handleInputChange} />
                     <span> Available</span>
                   </label>
                 </div>

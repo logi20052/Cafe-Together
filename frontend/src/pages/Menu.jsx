@@ -160,7 +160,11 @@ const Menu = () => {
         {/* Search */}
         <div className="menu-toolbar">
           <div className="search-bar">
+            <label htmlFor="menu-search" className="visually-hidden">
+              Search for products
+            </label>
             <input
+              id="menu-search"
               type="text"
               placeholder="Search for products..."
               value={searchTerm}

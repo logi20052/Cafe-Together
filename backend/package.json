@@ -1,13 +1,21 @@
 {
-  "name": "cafe-bliss-backend",
+  "name": "cafe-together-backend",
   "version": "1.0.0",
-  "description": "Cafe Bliss backend API - Node.js + Express + MongoDB",
+  "description": "Cafe Together backend API - Node.js + Express + MongoDB",
   "main": "server.js",
   "scripts": {
+    "start": "node server.js",
     "dev": "node server.js",
-    "seed": "node seed.js"
+    "dev:watch": "node --watch server.js",
+    "seed": "node seed.js",
+    "vercel-build": "echo 'Backend build completed - no build step required'"
   },
-  "keywords": [],
+  "keywords": [
+    "cafe",
+    "ecommerce",
+    "mern",
+    "api"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -25,5 +33,8 @@
   },
   "devDependencies": {
     "mongodb-memory-server": "^11.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

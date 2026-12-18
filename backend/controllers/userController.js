@@ -11,7 +11,13 @@ const getAllUsers = async (req, res, next) => {
 
 const getUser = async (req, res, next) => {
   try {
-    const user = await User.findById(req.params.id).select('-password');
+    // Admin-only route (protected by adminMiddleware), but add defense-in-depth check
+    const query = { _id: req.params.id };
+    // Admins can view any user, but users can only view themselves
+    if (req.user.role !== 'admin') {
+      query._id = req.user._id;
+    }
+    const user = await User.findOne(query).select('-password');
     if (!user) {
       const error = new Error('User not found');
       error.statusCode = 404;

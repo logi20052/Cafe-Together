@@ -1,7 +1,13 @@
 import axios from 'axios';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL;
+
+if (!API_BASE_URL) {
+  console.warn('VITE_API_URL is not set. API calls will fail in production. Set VITE_API_URL to your backend URL (e.g., https://your-backend.vercel.app)');
+}
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
 });
 
 api.interceptors.response.use(

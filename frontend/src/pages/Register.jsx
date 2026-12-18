@@ -43,8 +43,9 @@ const Register = () => {
         {error && <div className="error-message">{error}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label className="form-label">Full Name</label>
+            <label className="form-label" htmlFor="register-name">Full Name</label>
             <input
+              id="register-name"
               type="text"
               name="name"
               className="form-control"
@@ -55,8 +56,9 @@ const Register = () => {
             />
           </div>
           <div className="form-group">
-            <label className="form-label">Email</label>
+            <label className="form-label" htmlFor="register-email">Email</label>
             <input
+              id="register-email"
               type="email"
               name="email"
               className="form-control"
@@ -67,8 +69,9 @@ const Register = () => {
             />
           </div>
           <div className="form-group">
-            <label className="form-label">Phone</label>
+            <label className="form-label" htmlFor="register-phone">Phone</label>
             <input
+              id="register-phone"
               type="tel"
               name="phone"
               className="form-control"
@@ -79,8 +82,9 @@ const Register = () => {
             />
           </div>
           <div className="form-group">
-            <label className="form-label">Password</label>
+            <label className="form-label" htmlFor="register-password">Password</label>
             <input
+              id="register-password"
               type="password"
               name="password"
               className="form-control"
@@ -91,8 +95,9 @@ const Register = () => {
             />
           </div>
           <div className="form-group">
-            <label className="form-label">Confirm Password</label>
+            <label className="form-label" htmlFor="register-confirm-password">Confirm Password</label>
             <input
+              id="register-confirm-password"
               type="password"
               name="confirmPassword"
               className="form-control"
